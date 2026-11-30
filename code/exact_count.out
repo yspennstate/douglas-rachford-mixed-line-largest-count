@@ -1,0 +1,14 @@
+line (1, 1, -1): exact max 3, sampled max 3, bound 5, nested True
+line (1, 2, -2): exact max 3, sampled max 3, bound 4, nested True
+line (2, 3, -3): exact max 3, sampled max 3, bound 4, nested True
+line (3, 4, -5): exact max 3, sampled max 3, bound 3, nested True
+line (1, 3, -2): exact max 4, sampled max 4, bound 5, nested True
+line (1, 2, -1): exact max 5, sampled max 5, bound 7, nested True
+line (-9, 2, 11): exact max 4, sampled max 4, bound 4, nested True
+line (1, 1, -3): exact max 3, sampled max 3, bound 7, nested True
+line (5, 1, -2): exact max 7, sampled max 7, bound 8, nested True
+line (1, -1, 4): exact max 9, sampled max 9, bound 13, nested True
+line (1, 2, -1, -1): exact max 4, sampled max 4, bound 5, nested True
+line (3, 1, -1, -2): exact max 4, sampled max 4, bound 5, nested True
+line (1, 1, 1, -1): exact max 3, sampled max 3, bound 5, nested True
+lines: 13 violations (sampled > exact or exact > bound): 0

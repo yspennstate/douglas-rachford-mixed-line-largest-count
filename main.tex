@@ -1,0 +1,633 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{informal}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rp}{\mathbb{R}^n_{+}}
+\newcommand{\Rpp}{\mathbb{R}^n_{++}}
+\newcommand{\Nmax}{N_{\max}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\raggedbottom
+
+\title[The largest Douglas--Rachford count for a mixed-sign line]{The largest number of Douglas--Rachford steps
+for a line with entries of both signs}
+\author{Yitzchak Shmalo}
+\date{30 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{90C25, 47H09, 65K05, 52A20}
+\keywords{Douglas--Rachford algorithm, finite termination, nonnegative orthant, iteration count, condition
+measure, linear feasibility}
+
+\begin{abstract}
+For a line through the origin spanned by a vector with entries of both signs, the Douglas--Rachford algorithm for
+the line and the nonnegative orthant stops from every strictly positive start, and the largest number of steps lies
+between $\lceil\pi/(2\theta_*)\rceil-1$ and $\lceil\pi/\theta_*\rceil-1$, where $\theta_*$ is the angle between the
+line and the orthant. We prove that in dimension at least three the upper value is the exact maximum over all lines
+with a given angle, attained on an open set of starts. In the plane the lower value is exact. For a single line the
+largest count can lie strictly between the two values and does not depend continuously on the line. We prove that it
+is the largest $m$ for which one of finitely many systems of linear inequalities has a solution, so it can be
+computed exactly for a rational direction. The same holds for the orthogonal complement of the line.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $L\subseteq\R^n$ be a linear subspace and let $\Rp$ be the nonnegative orthant. For $w\in\R^n$ write $x=P_Lw$
+for the orthogonal projection of $w$ onto $L$ and $u=w-x$ for its projection onto $L^\perp$. The Douglas--Rachford
+operator~\cite{DouglasRachford,LionsMercier} for $L$ and $\Rp$ is
+\begin{equation}\label{eq:F}
+F(w)=\tfrac12\bigl(w+|x-u|\bigr)=\max(x,u),
+\end{equation}
+where the absolute value and the maximum are taken coordinate by coordinate, and the algorithm is the iteration
+$w_{k+1}=F(w_k)$ from a start $w_0$. Write $\Rpp$ for the set of vectors with all entries positive. Pe\~na, Vera and
+Zuluaga~\cite[Theorem~5]{PVZ} proved that from every start $w_0\in\Rpp$ the iteration reaches a fixed point after
+finitely many steps whenever $L$ or $L^\perp$ meets $\Rpp$. That argument does not bound the number of steps, and in
+their closing section they conjecture that this number depends on a suitable condition measure of the
+problem~\cite[Section~7]{PVZ}. For $w_0\in\Rpp$ let
+\[
+N(w_0)=\min\{k\ge0:\ F(w_k)=w_k\}
+\]
+be the number of steps before the first fixed iterate, and for a subspace $L$ let $\Nmax$ be the supremum of $N(w_0)$
+over $w_0\in\Rpp$. Finite convergence of the Douglas--Rachford method under a Slater condition goes back to Bauschke,
+Dao, Noll and Phan~\cite{BDNP}, and Matsushita and Xu~\cite{MX} gave variants of the method that terminate in finitely
+many steps when a closed convex set meets the interior of a closed convex cone. The Slater condition fails for a line with entries of both signs, since the line
+meets the orthant only at the origin. Bauschke and Dao~\cite{BD} proved finite convergence without a Slater condition
+in several cases, among them a line and a polyhedral set in the plane, and gave an affine line in $\R^3$, meeting the
+orthant in a single boundary point, for which the convergence is not finite. In the plane, Dao, Dressler, Liao and Roshchina~\cite{DDLR} showed that for two closed
+convex cones the convergence is finite uniformly in the start exactly when the set of fixed points is larger than
+$\{0\}$.
+
+Lines and hyperplanes are treated in~\cite{S}. Let $l$ be a unit vector and $L=\R l$. When all entries of
+$l$ are positive, \cite[Theorem~A]{S} gives $\Nmax=\lceil\pi/(2\theta)\rceil-1$ exactly, where $\theta=\arcsin\min_il_i$
+is the angle between $l$ and the boundary of the orthant. When $l$ has entries of both signs, write
+$l_+=\max(l,0)$ and $l_-=\max(-l,0)$ coordinatewise, and put
+\[
+\mu_*=\min\bigl(\|l_+\|,\|l_-\|\bigr),\qquad \theta_*=\arcsin\mu_* .
+\]
+The nearest nonnegative vector to $l$ is $l_+$, at distance $\|l_-\|$, and the nearest to $-l$ is $l_-$, at distance
+$\|l_+\|$; so $\mu_*$ is the distance from the unit vectors of $L$ to $\Rp$ and $\theta_*$ is the angle between the
+line and the orthant. Since $\|l_+\|^2+\|l_-\|^2=1$, we have $0<\mu_*\le1/\sqrt2$ and $0<\theta_*\le\pi/4$. For such a
+line~\cite[Theorem~B and Proposition~4.4]{S} give
+\begin{equation}\label{eq:sandwich}
+\Bigl\lceil\frac{\pi}{2\theta_*}\Bigr\rceil-1\ \le\ \Nmax\ \le\ \Bigl\lceil\frac{\pi}{\theta_*}\Bigr\rceil-1,
+\end{equation}
+with equality on the left when $n=2$, and the upper value is attained for the line spanned by $(-9,2,11)$
+\cite[Example~4.3]{S}. The angle $\theta_*$ therefore fixes the order of $\Nmax$ but not its value. The proof of
+the upper bound compares $l\cdot w_k$ with a sequence $b_k$, a damped sine, and the bound is the first step at which
+$b_k$ is not positive. We prove that for $n\ge3$ the iteration can follow sequences arbitrarily close to $b_k$, at
+every angle: a positive coordinate with a very small entry of $l$ can carry all of $l\cdot w_0$ without being touched
+for many steps, and this lets the iteration start the comparison at its most favourable phase. We also prove that $\Nmax$ of a single line is
+decided by finitely many linear feasibility problems.
+
+For $0<\mu\le1/\sqrt2$ let $\Lambda_n(\mu)$ be the set of unit vectors $l\in\R^n$ with a positive and a negative
+entry and $\mu_*(l)=\mu$, and write $\Nmax(l)$ for the largest count of the line $\R l$.
+
+\begin{theorem}\label{thm:class}
+Let $n\ge3$, $0<\mu\le1/\sqrt2$ and $\theta=\arcsin\mu$. Then
+\[
+\max_{l\in\Lambda_n(\mu)}\Nmax(l)=\Bigl\lceil\frac{\pi}{\theta}\Bigr\rceil-1 .
+\]
+The maximum is attained by a line all of whose entries are nonzero, and for that line every start in a nonempty open
+subset of $\Rpp$ needs exactly $\lceil\pi/\theta\rceil-1$ steps. When $n=2$, every $l\in\Lambda_2(\mu)$ has
+$\Nmax(l)=\lceil\pi/(2\theta)\rceil-1$.
+\end{theorem}
+
+In words: among all lines at a given angle to the orthant, the worst one needs exactly the number of steps allowed by
+the upper bound in~\eqref{eq:sandwich}, so that bound is sharp at every angle and not only at the angle of one example.
+The lines that attain it are close to a line with a zero entry, and that line has the smaller count. This gives the
+following consequence, proved in Section~\ref{sec:class}.
+
+\begin{corollary}\label{cor:jump}
+Let $n\ge3$, $0<\mu\le1/\sqrt2$, $\theta=\arcsin\mu$ and $l^0=\sqrt{1-\mu^2}\,e_2-\mu\,e_3\in\Lambda_n(\mu)$. Then
+$\Nmax(l^0)=\lceil\pi/(2\theta)\rceil-1$, while every neighbourhood of $l^0$ in $\Lambda_n(\mu)$ contains lines $l$
+with $\Nmax(l)=\lceil\pi/\theta\rceil-1$, which is at least $\Nmax(l^0)+2$. In particular $\Nmax$ is not
+continuous on $\Lambda_n(\mu)$, and it is not a function of $\theta_*$ alone.
+\end{corollary}
+
+For a single line the count need not be at either end of the range~\eqref{eq:sandwich}; Table~\ref{tab:lines} in
+Section~\ref{sec:line} lists lines that attain the lower value, lines that attain the upper value, and lines whose
+count lies strictly between. Our second result computes the count of a given line. Fix an orientation of $l$ (that is, replace $l$ by $-l$ if needed) and let $P$ be the set
+of coordinates where $l$ is positive. Theorem~\ref{thm:line} attaches to each $m\ge1$ and each map
+$\tau\colon P\to\{0,1,\dots,m-2,\infty\}$ a system $S(m,\tau)$ of homogeneous linear inequalities in $w_0$, and
+states the following.
+
+\begin{informal}[informal form of Theorem~\ref{thm:line}]
+A start $w_0\in\Rpp$ with $l\cdot w_0>0$ needs at least $m$ steps if and only if it solves one of the systems
+$S(m,\tau)$. Hence $\Nmax(l)$ is the largest $m$ for which some $S(m,\tau)$, in one of the two orientations, has a
+solution, and only $m\le\lceil\pi/\theta_*\rceil-1$ need to be tested.
+\end{informal}
+
+The map $\tau$ records, for each positive coordinate, the first step at which the iteration resets that coordinate.
+That one map determines the whole path, and not a sequence of sets, rests on Lemma~\ref{lem:nest}: once a
+coordinate has been reset it is reset at every later step. Whether a system of homogeneous linear inequalities with
+some strict inequalities has a solution is a linear programming question, and for a rational direction it can be
+decided in exact arithmetic, for instance by Fourier--Motzkin elimination~\cite[Section~12.2]{Schrijver}.
+
+By~\cite[Lemma~2.1(b)]{S} the operator $F$ for $L^\perp$ equals the operator for $L$, so every statement above holds
+for the hyperplane $l^\perp$ as well.
+
+Section~\ref{sec:prelim} recalls the scalar recursion of~\cite{S}. Section~\ref{sec:class} proves
+Theorem~\ref{thm:class} and Corollary~\ref{cor:jump} and explains where the factor of two between the bounds comes
+from. Section~\ref{sec:line} proves Theorem~\ref{thm:line} and gives the table. Section~\ref{sec:questions} lists
+questions that remain open. A table of symbols is at the end.
+
+\section{The scalar recursion}\label{sec:prelim}
+
+Inequalities and the operations $\max$, $|\cdot|$ and $(\cdot)_+=\max(\cdot,0)$ between vectors act coordinate by
+coordinate, $e_1,\dots,e_n$ is the standard basis, and $a\cdot b$ and $\|a\|$ are the standard inner product and
+norm. Throughout, $l$ is a unit vector with a positive and a negative entry and $L=\R l$. Then $x=P_Lw=t\,l$ with
+\[
+t=l\cdot w,
+\]
+and $u=w-t\,l$. Let $P=\{i:\ l_i>0\}$ be the set of positive coordinates of $l$, and for $i\in P$ call
+\[
+r_i=\frac{w_i}{l_i}
+\]
+the \emph{ratio} of $w$ at $i$. We write $t^+$ and $r_i^+$ for the same quantities at $F(w)$, and $t_k$ and $r_{i,k}$
+for them at the iterate $w_k$. The whole proof works with these few numbers: the step only looks at $t$ and the
+ratios, and the count is read off from $t$.
+
+The next lemma is~\cite[Lemma~4.1]{S}, except that the start may lie on the boundary of the orthant. We need this
+because the starts of Section~\ref{sec:class} are limits of strictly positive ones.
+
+\begin{lemma}\label{lem:step}
+Let $w\in\Rp$ with $t=l\cdot w>0$. Then $F(w)\in\Rp$, and
+\begin{align}
+t^+&=\sum_{i\in P}l_i^2\,(2t-r_i)_+,\label{eq:tstep}\\
+r_i^+&=\max(t,\,r_i-t)\qquad(i\in P).\label{eq:rstep}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Coordinate by coordinate, $F(w)_i=\max(t\,l_i,\,w_i-t\,l_i)\ge\tfrac12w_i\ge0$. Writing $\max(a,b)=b+(a-b)_+$ gives
+$F(w)=(w-t\,l)+(2t\,l-w)_+$. Since $l\cdot(w-t\,l)=t-t=0$,
+\[
+t^+=l\cdot F(w)=\sum_{i=1}^nl_i\,(2t\,l_i-w_i)_+ .
+\]
+If $l_i<0$, then $2t\,l_i-w_i<0$ because $t>0$ and $w_i\ge0$, so the term vanishes; if $l_i=0$ it vanishes because of
+the factor $l_i$; and if $l_i>0$ it equals $l_i^2(2t-r_i)_+$. This is~\eqref{eq:tstep}. For $i\in P$, dividing
+$F(w)_i=\max(t\,l_i,w_i-t\,l_i)$ by $l_i>0$ gives~\eqref{eq:rstep}.
+\end{proof}
+
+In words: each positive coordinate whose ratio is at most $2t$ is \emph{reset}, its new ratio being $t$, and each
+other positive coordinate keeps its ratio minus $t$; the new value of $t$ is a weighted sum over the reset
+coordinates. The negative coordinates of $l$ do not enter~\eqref{eq:tstep} at all.
+
+The count is the first time $t$ vanishes.
+
+\begin{lemma}\label{lem:count}
+Let $w_0\in\Rpp$ with $t_0=l\cdot w_0>0$. Then $t_k\ge0$ for every $k$, and
+\[
+N(w_0)=\min\{k\ge0:\ t_k=0\}.
+\]
+In particular $N(w_0)\ge m$ if and only if $t_0,\dots,t_{m-1}$ are all positive.
+\end{lemma}
+
+\begin{proof}
+All iterates lie in $\Rpp$ by~\cite[Lemma~2.1(a)]{S}. By
+\cite[Lemma~2.1(c)]{S}, a point $w$ is fixed exactly when $x\ge0$, $u\ge0$ and $x_iu_i=0$ for every $i$. If $t_k>0$,
+then $x=t_k\,l$ has a negative entry, so $w_k$ is not fixed, and $t_{k+1}\ge0$ by~\eqref{eq:tstep}. If $t_k=0$, then
+$x=0$ and $u=w_k\ge0$, so $w_k$ is fixed and $t_j=0$ for every $j\ge k$. By induction $t_k\ge0$ for every $k$. Since $l$ has entries of both signs, $L^\perp$ contains a vector with all entries positive, so $N(w_0)$ is finite
+by~\cite[Theorem~5]{PVZ}. Hence the set $\{k\ge0:\ t_k=0\}$ is not empty, and its minimum equals $N(w_0)$.
+\end{proof}
+
+If $l\cdot w_0<0$ we replace $l$ by $-l$, which changes neither $L$ nor $\mu_*$; if $l\cdot w_0=0$ the start is
+already fixed. So it is enough to study starts with $t_0>0$, for both orientations of $l$. In the orientation used,
+put
+\[
+\alpha=\|l_+\|,\qquad \psi=\arccos\alpha=\arcsin\|l_-\| .
+\]
+The proof of~\cite[Theorem~4.2]{S} compares $t_k$ with the sequence
+\begin{equation}\label{eq:b}
+b_{-1}=0,\qquad b_0=1,\qquad b_{k+1}=\alpha^2\,(2b_k-b_{k-1})\quad(k\ge0),
+\end{equation}
+whose solution is $b_k=\alpha^k\sin((k+1)\psi)/\sin\psi$, and shows that $N(w_0)\le\lceil\pi/\psi\rceil-1$, the first
+$k$ with $b_k\le0$. The two orientations give $\psi=\arcsin\|l_-\|$ and $\psi=\arcsin\|l_+\|$, and the smaller of the
+two is $\theta_*$, which gives the upper bound in~\eqref{eq:sandwich}. The proof of Theorem~\ref{thm:class} shows that
+$t_k$ can follow the same recursion with $\alpha$ replaced by any number slightly smaller than $\alpha$.
+
+\section{The largest count at a given angle}\label{sec:class}
+
+This section proves Theorem~\ref{thm:class} and Corollary~\ref{cor:jump}. Subsection~\ref{sec:construction} builds,
+for each angle, a line and a start that need $\lceil\pi/\theta\rceil-1$ steps; the later subsections give the proofs and
+explain why the bounds of~\eqref{eq:sandwich} differ by a factor of two.
+
+\subsection{The construction}\label{sec:construction}
+The line is almost in the plane of the second and third coordinates, and the start is very large in the first
+coordinate, so that the first coordinate is never reset and the scalar recursion continues for as many steps as the angle
+allows.
+Fix $n\ge3$ and $0<\mu\le1/\sqrt2$, and put
+\[
+\theta=\arcsin\mu,\qquad \alpha=\sqrt{1-\mu^2}=\cos\theta,\qquad K=\Bigl\lceil\frac{\pi}{\theta}\Bigr\rceil-1 .
+\]
+Since $\theta\le\pi/4$, we have $K\ge3$, and $K$ is the least integer $k\ge0$ with $(k+1)\theta\ge\pi$; in particular
+\begin{equation}\label{eq:Ktheta}
+K\theta<\pi .
+\end{equation}
+For $0<\varepsilon<\alpha$ put $s=\sqrt{\alpha^2-\varepsilon^2}$ and
+\[
+l^\varepsilon=\varepsilon\,e_1+s\,e_2-\mu\,e_3\in\R^n .
+\]
+This is a unit vector, $\|l^\varepsilon_+\|=\alpha$ and $\|l^\varepsilon_-\|=\mu$, so $\mu_*(l^\varepsilon)=\mu$
+because $\mu\le1/\sqrt2\le\alpha$. Thus $l^\varepsilon\in\Lambda_n(\mu)$. The idea is to start almost entirely on the
+first coordinate. Its ratio is then so large that this coordinate is never reset during the first $K$ steps, while
+it carries the whole of $t_0$; the second coordinate starts with ratio $0$ and then follows the
+comparison recursion~\eqref{eq:b} with $s$ in place of $\alpha$.
+
+Let $\varphi=\arccos s$. Since $s<\alpha$, we have $\theta<\varphi<\pi/2$, and $\varphi\to\theta$ as
+$\varepsilon\to0$. Let $c_{-1}=0$, $c_0=1$ and $c_{k+1}=s^2(2c_k-c_{k-1})$ for $k\ge0$. This is~\eqref{eq:b} with
+$\alpha$ replaced by $s$, so
+\begin{equation}\label{eq:c}
+c_k=\frac{s^k\sin((k+1)\varphi)}{\sin\varphi}\qquad(k\ge-1),
+\end{equation}
+as one checks from $c_{-1}=0$, $c_0=1$ and the identity $\sin((k+2)\varphi)=2\cos\varphi\,\sin((k+1)\varphi)-\sin(k\varphi)$
+with $\cos\varphi=s$.
+
+\begin{lemma}\label{lem:path}
+Suppose that $\varepsilon$ is so small that
+\begin{equation}\label{eq:small}
+K\varphi<\pi\qquad\text{and}\qquad \varepsilon^2\le\frac{\mu}{K+1}.
+\end{equation}
+Let $w^*=\varepsilon^{-1}e_1$, a point on the boundary of $\Rp$, and let $w^*_k$ be its iterates for the line
+$\R l^\varepsilon$. Then $l^\varepsilon\cdot w^*_k=c_k>0$ for $0\le k\le K-1$.
+\end{lemma}
+
+\begin{proof}
+Write $t_k$ and $r_{1,k},r_{2,k}$ for the scalar and the two ratios of $w^*_k$ (here $P=\{1,2\}$). By~\eqref{eq:c},
+$c_k>0$ when $0<(k+1)\varphi<\pi$, so the first condition in~\eqref{eq:small} gives $c_k>0$ for $0\le k\le K-1$. Also
+$|c_k|\le1/\sin\varphi\le1/\sin\theta=1/\mu$ for every $k$, since $s\le1$ and $\varphi>\theta$.
+
+We prove by induction on $k$, for $0\le k\le K-1$, that
+\[
+t_k=c_k,\qquad r_{2,k}=c_{k-1},\qquad r_{1,k}=\varepsilon^{-2}-\sum_{j=0}^{k-1}c_j .
+\]
+For $k=0$: $t_0=\varepsilon\cdot\varepsilon^{-1}=1=c_0$, $r_{2,0}=0=c_{-1}$ and $r_{1,0}=\varepsilon^{-1}/\varepsilon=\varepsilon^{-2}$.
+Suppose the claim holds for some $k\le K-2$. Then $t_k=c_k>0$, so Lemma~\ref{lem:step} applies. The ratio of the first
+coordinate satisfies
+\[
+r_{1,k}-2t_k=\varepsilon^{-2}-\sum_{j=0}^{k-1}c_j-2c_k\ \ge\ \varepsilon^{-2}-\frac{K+1}{\mu}\ \ge\ 0
+\]
+by the bound on $|c_j|$ and the second condition in~\eqref{eq:small}. So the first coordinate contributes nothing
+to~\eqref{eq:tstep}, and
+\[
+t_{k+1}=s^2\,(2t_k-r_{2,k})_+=s^2\,(2c_k-c_{k-1})_+=(c_{k+1})_+=c_{k+1},
+\]
+because $c_{k+1}>0$. The same inequality $2c_k-c_{k-1}>0$ says $r_{2,k}<2t_k$, so~\eqref{eq:rstep} gives
+$r_{2,k+1}=t_k=c_k$, and $r_{1,k}\ge2t_k$ gives $r_{1,k+1}=r_{1,k}-t_k=\varepsilon^{-2}-\sum_{j=0}^{k}c_j$. This
+completes the induction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:class}}
+The upper bound $\Nmax(l)\le K$ for every $l\in\Lambda_n(\mu)$ is the right side of~\eqref{eq:sandwich}. For the
+lower bound, choose $\varepsilon$ satisfying~\eqref{eq:small}; this is possible by~\eqref{eq:Ktheta} and because
+$\varphi\to\theta$ as $\varepsilon\to0$. The operator $F$ is continuous, so for each $k$ the number
+$t_k(w_0)=l^\varepsilon\cdot F^k(w_0)$ depends continuously on $w_0$. By Lemma~\ref{lem:path} there is an open
+neighbourhood $U$ of $w^*$ such that $t_0(w_0),\dots,t_{K-1}(w_0)$ are positive for every $w_0\in U$. Since $w^*$ lies
+in the closure of $\Rpp$, the open set $U\cap\Rpp$ is not empty, and Lemma~\ref{lem:count} gives $N(w_0)\ge K$ for every
+$w_0\in U\cap\Rpp$. With the upper bound, $N(w_0)=K$ on $U\cap\Rpp$ and $\Nmax(l^\varepsilon)=K$.
+
+The vector $l^\varepsilon$ has $n-3$ zero entries when $n\ge4$. To remove them, choose numbers $a_2,\dots,a_{n-1}>0$
+with $a_2^2+\dots+a_{n-1}^2=1$ and put
+\[
+\tilde l=\varepsilon\,e_1+s\sum_{i=2}^{n-1}a_i\,e_i-\mu\,e_n ,
+\]
+again a unit vector in $\Lambda_n(\mu)$, now with all entries nonzero. Start from $\varepsilon^{-1}e_1$ again. The
+coordinates $2,\dots,n-1$ start with the same ratio $0$, and by~\eqref{eq:rstep} the new ratio of a coordinate depends
+only on its old ratio and on $t$, so these coordinates keep a common ratio $r_k$ at every step. Their contribution
+to~\eqref{eq:tstep} is $\sum_{i=2}^{n-1}s^2a_i^2(2t-r_k)_+=s^2(2t-r_k)_+$, which is the contribution of the single
+coordinate $2$ of $l^\varepsilon$. So the scalars $t_k$ are the same as in Lemma~\ref{lem:path}, and the argument above
+applies to $\tilde l$. For $n=3$ the vector $l^\varepsilon$ itself has no zero entry.
+
+Finally, for $n=2$ the equality case of~\cite[Proposition~4.4]{S} gives $\Nmax(l)=\lceil\pi/(2\theta)\rceil-1$ for
+every $l\in\Lambda_2(\mu)$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:jump}}
+The line $l^0$ has $\mu_*(l^0)=\min(\sqrt{1-\mu^2},\mu)=\mu$, and its entries other than the second and third are zero.
+A zero entry of $l$ gives $x_i=0$ and $u_i=w_i$, so that coordinate of a strictly positive iterate never changes, never
+prevents a point from being fixed, and can be deleted~\cite[Section~5.1]{S}. Deleting all of them leaves the line
+spanned by $(\sqrt{1-\mu^2},-\mu)$ in $\R^2$, and the case $n=2$ of Theorem~\ref{thm:class} gives
+$\Nmax(l^0)=\lceil\pi/(2\theta)\rceil-1$. On the other hand $l^\varepsilon\to l^0$ as $\varepsilon\to0$, and
+$\Nmax(l^\varepsilon)=\lceil\pi/\theta\rceil-1$ once~\eqref{eq:small} holds. Put $y=\pi/(2\theta)\ge2$. Then
+$\lceil2y\rceil\ge2y\ge y+2>\lceil y\rceil+1$, so $\lceil2y\rceil\ge\lceil y\rceil+2$, which is the stated gap. Since
+$l^0$ and $l^\varepsilon$ have the same $\theta_*$, the count is not a function of $\theta_*$. \qed
+
+\subsection{Where the factor of two comes from}
+The comparison sequence~\eqref{eq:b} is $\alpha^k$ times a sine whose phase advances by $\psi$ at each step, and the
+count is the number of steps before the phase passes $\pi$. The phase at which it starts is set by the ratio
+$r_{i,0}$ of the reset coordinate, which plays the role of $b_{-1}$. In the construction above that ratio is $0$,
+because the first coordinate holds all of $t_0$; so the phase starts at $0$ and the count is
+$\lceil\pi/\theta\rceil-1$.
+
+In the plane there is no such extra coordinate. For $l=(\alpha,-\gamma)$ with $\gamma=\|l_-\|$, and for
+$w=(w_1,w_2)\in\R^2_{++}$, we have $t=\alpha w_1-\gamma w_2<\alpha w_1$, so the ratio of the positive coordinate is
+$r_1=w_1/\alpha>t/\alpha^2$. Replacing $b_{-1}=0$ in~\eqref{eq:b} by the limiting value $b_{-1}=b_0/\alpha^2$ gives a
+solution proportional to $\alpha^k\cos((k+1)\psi)$, a sine whose phase starts at $\pi/2$: it stays positive only while
+$(k+1)\psi<\pi/2$. This is the lower value $\lceil\pi/(2\theta_*)\rceil-1$, which~\cite[Proposition~4.4]{S} proves
+to be exact in the plane. So the two ends of~\eqref{eq:sandwich} correspond to the two extreme starting phases $0$
+and $\pi/2$. For a single line the count depends on how freely its positive coordinates can be loaded, and
+Table~\ref{tab:lines} shows lines at both ends and in between.
+
+\section{The largest count of a given line}\label{sec:line}
+
+Fix $l$ and an orientation, so that $P=\{i:l_i>0\}$ is fixed, and let $p=|P|$. For a step from $w$ with $t>0$ let
+\[
+J=\{i\in P:\ r_i\le2t\}
+\]
+be the set of coordinates that the step resets. By Lemma~\ref{lem:step},
+\begin{equation}\label{eq:Jstep}
+t^+=\sum_{i\in J}l_i^2\,(2t-r_i),\qquad r_i^+=t\ \ (i\in J),\qquad r_i^+=r_i-t>t\ \ (i\in P\setminus J).
+\end{equation}
+The first equation holds because the terms with $r_i>2t$ vanish in~\eqref{eq:tstep}, and the others because
+$\max(t,r_i-t)=t$ exactly when $r_i\le2t$. Write $J_k$ for the set reset at the step from $w_k$.
+
+\begin{lemma}\label{lem:nest}
+Let $w_0\in\Rpp$ with $t_0>0$, and suppose $t_0,\dots,t_{m-1}$ are positive for some $m\ge2$. Then
+$J_0,\dots,J_{m-2}$ are nonempty and
+\[
+J_0\subseteq J_1\subseteq\dots\subseteq J_{m-2}.
+\]
+\end{lemma}
+
+\begin{proof}
+For $k\le m-2$ we have $t_{k+1}>0$, and by~\eqref{eq:Jstep} $t_{k+1}$ is a sum over $J_k$, so $J_k$ is not empty. By
+\eqref{eq:Jstep} the ratios after the step from $w_k$ are $t_k$ on $J_k$ and larger than $t_k$ off $J_k$; so the
+smallest ratio of $w_{k+1}$ is $t_k$, and it is attained exactly on $J_k$. Now let $k+1\le m-2$. Then $J_{k+1}$ is not
+empty, so some ratio of $w_{k+1}$ is at most $2t_{k+1}$, and hence so is the smallest one: $t_k\le2t_{k+1}$. Every
+$i\in J_k$ has ratio $t_k\le2t_{k+1}$ at $w_{k+1}$, so $i\in J_{k+1}$.
+\end{proof}
+
+So along the first $m$ steps a coordinate, once reset, is reset at every later step, and the sequence of sets is
+determined by the \emph{first reset times}
+\begin{equation}\label{eq:tau}
+\tau_i=\min\{k\le m-2:\ i\in J_k\}\in\{0,1,\dots,m-2\}\qquad(i\in P),
+\end{equation}
+with $\tau_i=\infty$ when $i$ lies in none of $J_0,\dots,J_{m-2}$. Indeed $J_k=\{i\in P:\ \tau_i\le k\}$ for
+$k\le m-2$. Conversely, a map $\tau\colon P\to\{0,\dots,m-2,\infty\}$ prescribes the sets $J_k$, and
+by~\eqref{eq:Jstep} the scalars and ratios are then linear functions of $w_0$.
+
+\begin{definition}\label{def:system}
+Let $m\ge1$ and $\tau\colon P\to\{0,\dots,m-2,\infty\}$, and put $J_k^\tau=\{i\in P:\ \tau_i\le k\}$. Define linear
+functions of $w\in\R^n$ by
+\[
+T_0(w)=l\cdot w,\qquad R_{i,0}(w)=\frac{w_i}{l_i}\quad(i\in P),
+\]
+and, for $k\ge0$,
+\[
+T_{k+1}=\sum_{i\in J_k^\tau}l_i^2\,(2T_k-R_{i,k}),\qquad
+R_{i,k+1}=\begin{cases}T_k,& i\in J_k^\tau,\\ R_{i,k}-T_k,& i\in P\setminus J_k^\tau.\end{cases}
+\]
+The \emph{system} $S(m,\tau)$ consists of the inequalities
+\begin{align*}
+&w_i>0\quad(1\le i\le n),\qquad T_k(w)>0\quad(0\le k\le m-1),\\
+&R_{i,k}(w)\le2T_k(w)\ \ (i\in J_k^\tau),\qquad R_{i,k}(w)>2T_k(w)\ \ (i\in P\setminus J_k^\tau),\qquad\text{for }0\le k\le m-2 .
+\end{align*}
+\end{definition}
+
+For $m=1$ the map $\tau$ has only the value $\infty$, and $S(1,\tau)$ asks for $w\in\Rpp$ with $l\cdot w>0$. Every
+system is homogeneous: if $w$ solves it, so does $cw$ for $c>0$.
+
+\begin{theorem}\label{thm:line}
+Let $l$ be a unit vector with entries of both signs, and let $m\ge1$. A start $w_0\in\Rpp$ with
+$l\cdot w_0>0$ satisfies $N(w_0)\ge m$ if and only if it solves $S(m,\tau)$ for some
+$\tau\colon P\to\{0,\dots,m-2,\infty\}$. Consequently $\Nmax(l)$ is the largest $m$ such that, for one of the two
+orientations of $l$, some system $S(m,\tau)$ has a solution; it suffices to test $m\le\lceil\pi/\psi\rceil-1$ in each
+orientation, so at most
+\[
+\sum_{\pm}\ \sum_{m=1}^{\lceil\pi/\psi_\pm\rceil-1}m^{p_\pm}
+\]
+systems, where $\psi_\pm$ and $p_\pm$ are the angle $\psi$ and the number of positive entries in the two orientations.
+\end{theorem}
+
+\begin{proof}
+Suppose $w_0$ solves $S(m,\tau)$. We show by induction on $k\le m-1$ that $t_k=T_k(w_0)$ and $r_{i,k}=R_{i,k}(w_0)$.
+This holds for $k=0$ by definition. If it holds for some $k\le m-2$, then $t_k=T_k(w_0)>0$, and the inequalities of
+$S(m,\tau)$ at step $k$ say that the set reset at that step is exactly $J_k^\tau$. Then~\eqref{eq:Jstep} and the
+recursion of Definition~\ref{def:system} agree, which gives the claim for $k+1$. Hence $t_0,\dots,t_{m-1}$ are
+positive, and $N(w_0)\ge m$ by Lemma~\ref{lem:count}.
+
+Conversely, suppose $N(w_0)\ge m$, so that $t_0,\dots,t_{m-1}>0$ by Lemma~\ref{lem:count}. If $m=1$ there is nothing
+more to show. If $m\ge2$, Lemma~\ref{lem:nest} shows that $J_k=\{i:\tau_i\le k\}$ for the first reset times $\tau$
+of~\eqref{eq:tau}, for $0\le k\le m-2$. The same induction as before gives $t_k=T_k(w_0)$ and $r_{i,k}=R_{i,k}(w_0)$, and
+the definition of $J_k$ says that the inequalities of $S(m,\tau)$ hold. So $w_0$ solves $S(m,\tau)$.
+
+Every start with $l\cdot w_0\ne0$ has $t_0>0$ in one of the two orientations, and a start with $l\cdot w_0=0$ has
+$N(w_0)=0$. So $\Nmax(l)\ge m$ exactly when, in one orientation, some $S(m,\tau)$ has a solution. In each
+orientation $N(w_0)\le\lceil\pi/\psi\rceil-1$ by~\cite[Theorem~4.2]{S}, so larger $m$ need not be tested, and for each
+$m$ there are $m^p$ maps $\tau$.
+\end{proof}
+
+\begin{remark}\label{rem:rational}
+Each system is a finite set of homogeneous linear inequalities, some strict. Such a system has a solution if and only
+if the linear program that maximises $\sigma$ subject to $a\cdot w\ge\sigma$ for the strict inequalities $a\cdot w>0$,
+$b\cdot w\ge0$ for the others, and $\sigma\le1$, has a positive optimum; so each test is one linear program. If $l$ is
+a positive multiple of a vector $v$ with rational entries, put $\hat t=(v\cdot w)/\|v\|^2$ and $\hat r_i=w_i/v_i$. These
+are $t$ and $r_i$ divided by $\|v\|$, and~\eqref{eq:tstep} and~\eqref{eq:rstep} keep their form with $l_i^2$ replaced
+by $v_i^2/\|v\|^2$. Since the inequalities of $S(m,\tau)$ are invariant under this common scaling, the systems can be
+written with rational coefficients and decided exactly, for instance by Fourier--Motzkin
+elimination~\cite[Section~12.2]{Schrijver}. Many of the $m^p$ maps can be discarded early: a map whose prefix up to
+step $k$ already gives an infeasible system need not be extended.
+\end{remark}
+
+\begin{example}\label{ex:table}
+Table~\ref{tab:lines} lists $\Nmax$ for several rational lines next to the two values of~\eqref{eq:sandwich}. The
+column $\Nmax$ was computed in exact rational arithmetic by a search over all reset patterns, not only the nested ones
+of Lemma~\ref{lem:nest}, with a coordinate counted as reset only when its ratio is strictly below $2t$ (at equality both rules give
+the new ratio $t$ and add nothing to $t_{k+1}$); each
+linear system was decided by Fourier--Motzkin elimination. In this search no realisable pattern with
+$t_{k+1}>0$ has a reset set at step $k$ that fails to contain the reset set at step $k-1$, in agreement with
+Lemma~\ref{lem:nest}. The lines are given by an unnormalised
+vector $v$; $\mu_*$ is computed for $v/\|v\|$. The value $\Nmax$ can equal the lower value, as for $(1,1,-3)$, equal the
+upper value, as for $(3,4,-5)$ and $(-9,2,11)$, or lie strictly between them, as for $(1,1,-1)$ and $(1,-1,4)$. The
+lines $(1,1,-1,0)$ and $(3,1,-1,-2)$ in $\R^4$ have the same angle $\theta_*=\arcsin(1/\sqrt3)$ and the counts $3$ and
+$4$; the first value follows from the line $(1,1,-1)$ by deleting the zero entry.
+\end{example}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+$v$ & $\mu_*$ & $\lceil\pi/(2\theta_*)\rceil-1$ & $\Nmax$ & $\lceil\pi/\theta_*\rceil-1$\\
+\midrule
+$(1,1,-1)$ & $0.5774$ & 2 & 3 & 5\\
+$(1,2,-2)$ & $0.6667$ & 2 & 3 & 4\\
+$(2,3,-3)$ & $0.6396$ & 2 & 3 & 4\\
+$(3,4,-5)$ & $1/\sqrt2$ & 1 & 3 & 3\\
+$(1,3,-2)$ & $0.5345$ & 2 & 4 & 5\\
+$(1,2,-1)$ & $0.4082$ & 3 & 5 & 7\\
+$(-9,2,11)$ & $0.6271$ & 2 & 4 & 4\\
+$(1,1,-3)$ & $0.4264$ & 3 & 3 & 7\\
+$(5,1,-2)$ & $0.3651$ & 4 & 7 & 8\\
+$(1,-1,4)$ & $0.2357$ & 6 & 9 & 13\\
+$(1,2,-1,-1)$ & $0.5345$ & 2 & 4 & 5\\
+$(3,1,-1,-2)$ & $0.5774$ & 2 & 4 & 5\\
+$(1,1,1,-1)$ & $1/2$ & 2 & 3 & 5\\
+\bottomrule
+\end{tabular}
+\caption{The largest count $\Nmax$ of the line $\R v$ and the two values of~\eqref{eq:sandwich}.}\label{tab:lines}
+\end{table}
+
+\section{Questions}\label{sec:questions}
+
+\begin{enumerate}
+\item Is there a closed formula for $\Nmax(l)$ of a single line, in terms of the entries of $l$? Theorem~\ref{thm:class}
+and Section~\ref{sec:class} suggest that the answer depends on how the weight $\|l_+\|^2$ is spread over the positive
+coordinates, and not only on its total.
+\item The number of systems in Theorem~\ref{thm:line} grows like $m^p$. Can $\Nmax(l)$ be computed in time polynomial in
+$n$ and the bit length of a rational $v$?
+\item For subspaces of dimension between $2$ and $n-2$ that do not split along the coordinates, the ratio recursion is
+not available, and it is not known whether the largest count is bounded by a function of an angle between the subspace
+and the orthant~\cite[Section~5.4]{S}.
+\end{enumerate}
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI) proposed the construction of Section~\ref{sec:class} and the reduction of
+Section~\ref{sec:line} to finitely many linear systems. Claude Opus~5.5 (Anthropic), working in Claude Code, checked
+these arguments, wrote the proofs in the form given here, including Lemma~\ref{lem:nest}, wrote the supplementary
+scripts, and wrote the paper. The author directed the work and is responsible for its content and dissemination. The
+arguments rest on the bounds of~\cite{S} and on the finite termination theorem of Pe\~na, Vera and
+Zuluaga~\cite{PVZ}.
+
+\section*{Code and data availability}
+Three scripts check the statements in exact rational arithmetic; they are checks and are not used in the proofs.
+The script \texttt{check\_attainment.py} computes the iteration from the start of Lemma~\ref{lem:path}, with the
+zero entries replaced by positive numbers of order $10^{-12}$. It does so on the lines $v=(\varepsilon,s,-\rho)$ with
+$\varepsilon^2+s^2=1$ and $\varepsilon$ small, for eleven rational values of $\rho$ from $1/20$ to $1$, so that
+$\mu=\rho/\sqrt{1+\rho^2}$; the value $\rho=1$ gives $\mu=1/\sqrt2$, where $\pi/\theta=4$. In every case the count
+equals $\lceil\pi/\theta\rceil-1$, both in dimension three and, after splitting the second coordinate in two, with all
+four entries nonzero. It also checks two lines in
+$\R^4$ with $\mu=1/2$, where $\pi/\theta=6$ and the count is $5$, repeats~\cite[Example~4.3]{S}, and checks
+$2{,}521$ random rational lines and starts in dimensions $3$ to $5$, none of which exceeds the upper value
+of~\eqref{eq:sandwich}. The script \texttt{exact\_count.py} computes the column $\Nmax$ of Table~\ref{tab:lines} as
+described in Example~\ref{ex:table}, and compares it with the largest count found from 400 random starts, each taken with both
+orientations of $v$ (the random generator is seeded, so the output is reproducible); the two agree on every line of
+the table. The script \texttt{table\_columns.py} computes the columns
+$\mu_*$, lower value and upper value, again in exact arithmetic. The scripts and their outputs are in the repository
+\begin{center}
+\small\url{https://github.com/yspennstate/douglas-rachford-mixed-line-largest-count/tree/v1.0}
+\end{center}
+No other data were generated or analysed.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+Symbols are listed in the order in which they first appear, with the place where each is defined.
+
+{\small
+\begin{longtable}{@{}p{0.2\textwidth}p{0.55\textwidth}p{0.17\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Where\\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$L$, $L^\perp$, $P_L$ & a linear subspace, its orthogonal complement, orthogonal projection onto $L$ & \S\ref{sec:intro}\\
+$\Rp$, $\Rpp$ & nonnegative orthant; vectors with all entries positive & \S\ref{sec:intro}\\
+$x$, $u$ & $x=P_Lw$ and $u=w-x$ & \S\ref{sec:intro}\\
+$F$ & Douglas--Rachford operator, $F(w)=\max(x,u)$ & \eqref{eq:F}\\
+$w_k$ & iterates, $w_{k+1}=F(w_k)$ & \S\ref{sec:intro}\\
+$N(w_0)$ & number of steps before the first fixed iterate & \S\ref{sec:intro}\\
+$\Nmax$, $\Nmax(l)$ & largest count over $w_0\in\Rpp$, for $L$ or for the line $\R l$ & \S\ref{sec:intro}\\
+$l$ & unit vector spanning the line $L=\R l$ & \S\ref{sec:intro}\\
+$\theta$ & in \S\ref{sec:intro} for positive $l$: $\arcsin\min_il_i$; from Theorem~\ref{thm:class} on: $\arcsin\mu$ & \S\ref{sec:intro}\\
+$l_+$, $l_-$ & $\max(l,0)$ and $\max(-l,0)$ coordinatewise & \S\ref{sec:intro}\\
+$\mu_*$, $\theta_*$ & $\min(\|l_+\|,\|l_-\|)$ and $\arcsin\mu_*$ & \S\ref{sec:intro}\\
+$\Lambda_n(\mu)$ & unit vectors with both signs and $\mu_*=\mu$ & \S\ref{sec:intro}\\
+$\mu$ & a value of $\mu_*$, $0<\mu\le1/\sqrt2$ & Theorem~\ref{thm:class}\\
+$l^0$ & $\sqrt{1-\mu^2}\,e_2-\mu\,e_3$ & Corollary~\ref{cor:jump}\\
+$e_i$ & standard basis vectors & \S\ref{sec:prelim}\\
+$t$, $t^+$, $t_k$ & $l\cdot w$, the same at $F(w)$, the same at $w_k$ & \S\ref{sec:prelim}\\
+$P$, $p$ & coordinates where $l$ (in the chosen orientation) is positive; $p=|P|$ & \S\ref{sec:prelim}, \S\ref{sec:line}\\
+$r_i$, $r_i^+$, $r_{i,k}$ & ratio $w_i/l_i$ for $i\in P$, the same at $F(w)$ and at $w_k$ & \S\ref{sec:prelim}\\
+$\alpha$, $\psi$ & $\|l_+\|$ and $\arccos\alpha$ in a given orientation; in \S\ref{sec:class}, $\alpha=\cos\theta$ & \S\ref{sec:prelim}\\
+$b_k$ & comparison sequence, $\alpha^k\sin((k+1)\psi)/\sin\psi$ & \eqref{eq:b}\\
+$K$ & $\lceil\pi/\theta\rceil-1$ & \S\ref{sec:class}\\
+$\varepsilon$, $s$ & small first entry of $l^\varepsilon$; $s=\sqrt{\alpha^2-\varepsilon^2}$ & \S\ref{sec:class}\\
+$l^\varepsilon$ & $\varepsilon e_1+s e_2-\mu e_3$, the extremal line & \S\ref{sec:class}\\
+$\varphi$, $c_k$ & $\arccos s$; the sequence~\eqref{eq:c} & \S\ref{sec:class}\\
+$w^*$, $w^*_k$ & the boundary start $\varepsilon^{-1}e_1$ and its iterates & Lemma~\ref{lem:path}\\
+$U$ & open neighbourhood of $w^*$ on which $t_0,\dots,t_{K-1}>0$ & \S\ref{sec:class}\\
+$a_i$, $\tilde l$ & weights splitting the second coordinate; the line with all entries nonzero & \S\ref{sec:class}\\
+$y$ & $\pi/(2\theta)$ & proof of Corollary~\ref{cor:jump}\\
+$\rho$ & last entry, up to sign, of the test lines $(\varepsilon,s,-\rho)$ & Code and data availability\\
+$\gamma$ & $\|l_-\|$ for a line in the plane & \S\ref{sec:class}\\
+$J$, $J_k$ & coordinates reset by a step, and by the step from $w_k$ & \eqref{eq:Jstep}\\
+$\tau$, $\tau_i$ & first reset times & \S\ref{sec:line}\\
+$J_k^\tau$, $T_k$, $R_{i,k}$ & reset sets prescribed by $\tau$; the linear functions of Definition~\ref{def:system} & Definition~\ref{def:system}\\
+$S(m,\tau)$ & the linear system of Definition~\ref{def:system} & Definition~\ref{def:system}\\
+$\psi_\pm$, $p_\pm$ & $\psi$ and $p$ in the two orientations & Theorem~\ref{thm:line}\\
+$v$, $\hat t$, $\hat r_i$ & rational vector with $l=v/\|v\|$; rescaled scalar and ratios & Remark~\ref{rem:rational}\\
+$\sigma$ & slack variable of the linear program & Remark~\ref{rem:rational}\\
+\end{longtable}
+}
+
+\begin{thebibliography}{99}
+\bibitem{BD} H.~H. Bauschke and M.~N. Dao, \emph{On the finite convergence of the Douglas--Rachford algorithm for
+solving (not necessarily convex) feasibility problems in Euclidean spaces}, SIAM J. Optim. \textbf{27} (2017),
+507--537.
+\bibitem{BDNP} H.~H. Bauschke, M.~N. Dao, D.~Noll and H.~M. Phan, \emph{On Slater's condition and finite convergence
+of the Douglas--Rachford algorithm for solving convex feasibility problems in Euclidean spaces}, J. Global Optim.
+\textbf{65} (2016), 329--349.
+\bibitem{DDLR} M.~N. Dao, M.~Dressler, H.~Liao and V.~Roshchina, \emph{Douglas--Rachford is the best projection
+method}, preprint, arXiv:2310.17077, 2023.
+\bibitem{DouglasRachford} J.~Douglas and H.~H. Rachford, \emph{On the numerical solution of heat conduction problems
+in two and three space variables}, Trans. Amer. Math. Soc. \textbf{82} (1956), 421--439.
+\bibitem{LionsMercier} P.-L. Lions and B.~Mercier, \emph{Splitting algorithms for the sum of two nonlinear
+operators}, SIAM J. Numer. Anal. \textbf{16} (1979), 964--979.
+\bibitem{MX} S.~Matsushita and L.~Xu, \emph{On the finite termination of the Douglas--Rachford method for the convex
+feasibility problem}, Optimization \textbf{65} (2016), 2037--2047.
+\bibitem{PVZ} J.~Pe\~na, J.~C. Vera and L.~F. Zuluaga, \emph{Linear convergence of the Douglas--Rachford algorithm
+via a generic error bound condition}, preprint, arXiv:2111.06071, 2021.
+\bibitem{Schrijver} A.~Schrijver, \emph{Theory of Linear and Integer Programming}, Wiley, Chichester, 1986.
+\bibitem{S} Y.~Shmalo, \emph{The number of Douglas--Rachford steps for a line and the nonnegative orthant}, 2026,
+\url{https://github.com/yspennstate/douglas-rachford-line-orthant-step-count/tree/v1.0}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}

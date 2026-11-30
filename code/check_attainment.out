@@ -1,0 +1,22 @@
+1. Attainment, three coordinates, v = (eps, s, -rho), eps^2 + s^2 = 1
+   rho=1     mu=0.707107 K=3   (float formula 3)  N(w0)=3  attained
+   rho=4/5   mu=0.624695 K=4   (float formula 4)  N(w0)=4  attained
+   rho=3/4   mu=0.600000 K=4   (float formula 4)  N(w0)=4  attained
+   rho=2/3   mu=0.554700 K=5   (float formula 5)  N(w0)=5  attained
+   rho=1/2   mu=0.447214 K=6   (float formula 6)  N(w0)=6  attained
+   rho=1/3   mu=0.316228 K=9   (float formula 9)  N(w0)=9  attained
+   rho=1/4   mu=0.242536 K=12  (float formula 12)  N(w0)=12  attained
+   rho=1/5   mu=0.196116 K=15  (float formula 15)  N(w0)=15  attained
+   rho=1/8   mu=0.124035 K=25  (float formula 25)  N(w0)=25  attained
+   rho=1/12  mu=0.083045 K=37  (float formula 37)  N(w0)=37  attained
+   rho=1/20  mu=0.049938 K=62  (float formula 62)  N(w0)=62  attained
+   (each case also attained in dimension four with all four coordinates of v nonzero)
+2. Integer endpoint pi/arcsin(mu) = 6: mu = 1/2 exactly, v = (a, b, c, -1), a^2 + b^2 + c^2 = 3
+   N=11   v=(1/11, 1/11, 19/11, -1)  K=5  N(w0)=5  attained
+   N=41   v=(1/41, 1/41, 71/41, -1)  K=5  N(w0)=5  attained
+3. Integer endpoint pi/arcsin(mu) = 4: mu = 1/sqrt(2), v = (eps, s, -1)
+   K=3  N(w0)=3
+4. Example of the earlier paper: v = (-9, 2, 11), w0 = (1/2, 9/2, 1/23)
+   K=4  N(w0)=4
+5. Random mixed lines and starts: no count above the class bound
+   2521 lines and starts, largest N(w0) - K = 0, cases with N(w0) = K: 13
