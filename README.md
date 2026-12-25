@@ -1,5 +1,7 @@
 # The largest number of Douglas-Rachford steps for a line with entries of both signs
 
+Zenodo: [doi:10.5281/zenodo.24708211](https://doi.org/10.5281/zenodo.24708211) (all versions).
+
 Yitzchak Shmalo
 
 For a line through the origin spanned by a vector with entries of both signs, the Douglas-Rachford algorithm for the
