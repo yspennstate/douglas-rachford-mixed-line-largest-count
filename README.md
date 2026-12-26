@@ -15,7 +15,7 @@ rational direction. The same holds for the orthogonal complement of the line.
 
 ## Contents
 
-- `main.tex`, `main.pdf`: the paper. The source is self-contained (amsart, bibliography inline).
+- `main.tex`, [`main.pdf`](main.pdf): the paper. The source is self-contained (amsart, bibliography inline).
 - `code/check_attainment.py`: follows the starts of Section 3 in exact rational arithmetic for eleven angles, two
   lines with pi/theta = 6, the example of the earlier paper and random lines and starts in dimensions 3 to 5.
 - `code/exact_count.py`: computes the largest count of each line of Table 1 by an exact search over reset patterns
